@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<title>Introduction to Fourier Series</title>
+
+		<link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css">
+
+		<link rel="stylesheet" href="node_modules/reveal.js/dist/theme/black.css">
+	</head>
+
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<section data-markdown="slides.md" data-separator="^\n---\n" data-separator-vertical="^\n--\n" data-separator-notes="^Note:">
+				</section>
+			</div>
+		</div>
+
+		<script type="module">
+			import Reveal from 'reveal.js';
+			import Markdown from 'reveal.js/plugin/markdown';
+			import Highlight from 'reveal.js/plugin/highlight';
+			import Notes from 'reveal.js/plugin/notes';
+			import Math from 'reveal.js/plugin/math';
+
+			import 'reveal.js/reveal.css';
+			import 'reveal.js/theme/black.css';
+
+			const deck = new Reveal({
+				plugins: [
+					Markdown,
+					Highlight,
+					Notes,
+					Math
+				]
+			});
+
+		deck.initialize({
+			hash: true,
+			slideNumber: true,
+			transition: 'slide'
+		});
+		</script>
+	</body>
+</html>
