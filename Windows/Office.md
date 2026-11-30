@@ -1,35 +1,187 @@
-## Office Tool
+## Install Office with Office Tool and Activate Office with Ohook or KMS Host
 
-### Usage Step
+### Install
 
-1. Download the latest Office Tool with runtime of your architecture from [https://github.com/YerongAI/Office-Tool](https://github.com/YerongAI/Office-Tool)'s latest release.
+1. Download the latest Office Tool with runtime of your architecture with runtime from [https://github.com/YerongAI/Office-Tool](https://github.com/YerongAI/Office-Tool)'s latest release.
 2. Extract it.
-2. Open the `Office Tool Plus.exe`.
-2. Go to `Toolbox` from the sidebar.
-2. Click `Office tools > Remove Office > Remove` and click `Yes`.
-2. Go to `Deploy` from the sidebar.
-2. Configure `Deploy Office > Deployment mode` to `Install`.
-2. Configure `Deploy Office > Architecture` to your architecture.
-2. Configure `Deploy Office > Update channel` to latest `Office <year> Perpetual Enterprise`.
-2. Configure `Deploy Office > Installation module` to `Office Deployment Tool`.
-2. Toggle on `Deploy Office > Create desktop shortcuts` if you want.
-2. Click `Deploy > Products > Add product`, and select the product you want, latest `Office LTSC Professional Plus <year> - Volume License` is recommended.
-2. Under `Deploy > Products > Applications`, toggle on the applications you want.
-2. Click `Deploy > Languages > Add languages`, and select the languages you want.
-2. Click `Deploy Office > Start deploy`.
-2. Wait for the deployment to end.
-2. Go to `Activate` from the sidebar.
-2. Pull down the `Licenses management`, click `Install licenses > Install`, and select the product you selected in `Deploy > Products > Add product`.
-2. Visit [https://monitor.yerong.org/kms](https://monitor.yerong.org/kms) in a browser, copy a `KMS Host` with higher success rate and lower average time.
+3. Open the `Office Tool Plus.exe`.
+4. Go to `Toolbox` from the sidebar.
+5. Click `Office tools > Remove Office > Remove` and click `Yes`.
+6. Go to `Deploy` from the sidebar.
+7. Configure `Deploy Office > Deployment mode` to `Install`.
+8. Configure `Deploy Office > Architecture` to your architecture.
+9. Configure `Deploy Office > Update channel` to latest `Office <year> Perpetual Enterprise`.
+10. Configure `Deploy Office > Installation module` to `Office Deployment Tool`.
+11. Toggle on `Deploy Office > Create desktop shortcuts` if you want.
+12. Click `Deploy > Products > Add product`, and select the product you want, latest `Office LTSC Professional Plus <year> - Volume License` is recommended.
+13. Under `Deploy > Products > Applications`, toggle on the applications you want.
+14. Click `Deploy > Languages > Add languages`, and select the languages you want.
+15. Click `Deploy Office > Start deploy`.
+16. Wait for the deployment to end.
+17. Go to `Activate` from the sidebar.
+18. Pull down the `Licenses management`, click `Install licenses > Install`, and select the product you selected in `Deploy > Products > Add product`.
+
+### Activate with Ohook
+
+1. Click the Start Menu, type PowerShell, and open it.
+2. Copy and paste the code below and press Enter:
+    ```
+    irm https://get.activated.win | iex
+    ```
+    The `irm` command in PowerShell downloads a script from a specified URL, and the `iex` command executes it.
+3. In the menu that appears, type the number corresponding to one of the Green options.
+
+The content of <https://get.activated.win> is as below as of December 1, 2026.
+```
+# This script is hosted on <b>https://get.activated.win</b> for <b>https://massgrave.dev</b><br><br>
+# Having trouble launching this script? Check <a href="https://massgrave.dev">https://massgrave.dev</a> for help.<hr><pre>
+
+if (-not $args) {
+    Write-Host
+    Write-Host 'Need help? Check our homepage: ' -NoNewline
+    Write-Host 'https://massgrave.dev' -ForegroundColor Green
+    Write-Host
+}
+
+& {
+    $psv = (Get-Host).Version.Major
+    $troubleshoot = 'https://massgrave.dev/troubleshoot'
+
+    if ($ExecutionContext.SessionState.LanguageMode.value__ -ne 0) {
+        $ExecutionContext.SessionState.LanguageMode
+        Write-Host "PowerShell is not running in Full Language Mode."
+        Write-Host "Help - https://massgrave.dev/fix_powershell" -ForegroundColor White -BackgroundColor Blue
+        return
+    }
+
+    try {
+        [void][System.AppDomain]::CurrentDomain.GetAssemblies(); [void][System.Math]::Sqrt(144)
+    }
+    catch {
+        Write-Host "Error: $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "Powershell failed to load .NET command."
+        Write-Host "Help - https://massgrave.dev/in-place_repair_upgrade" -ForegroundColor White -BackgroundColor Blue
+        return
+    }
+
+    function Check3rdAV {
+        $cmd = if ($psv -ge 3) { 'Get-CimInstance' } else { 'Get-WmiObject' }
+        $avList = & $cmd -Namespace root\SecurityCenter2 -Class AntiVirusProduct | Where-Object { $_.displayName -notlike '*windows*' } | Select-Object -ExpandProperty displayName
+
+        if ($avList) {
+            Write-Host '3rd party Antivirus might be blocking the script - ' -ForegroundColor White -BackgroundColor Blue -NoNewline
+            Write-Host " $($avList -join ', ')" -ForegroundColor DarkRed -BackgroundColor White
+        }
+    }
+
+    function CheckFile {
+        param ([string]$FilePath)
+        if (-not (Test-Path $FilePath)) {
+            Check3rdAV
+            Write-Host "Failed to create MAS file in temp folder, aborting!"
+            Write-Host "Help - $troubleshoot" -ForegroundColor White -BackgroundColor Blue
+            throw
+        }
+    }
+
+    try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
+
+    $URLs = @(
+        'https://raw.githubusercontent.com/massgravel/Microsoft-Activation-Scripts/6cfd6f455ffb4983ce567231d800f08c44c39f00/MAS/All-In-One-Version-KL/MAS_AIO.cmd',
+        'https://dev.azure.com/massgrave/Microsoft-Activation-Scripts/_apis/git/repositories/Microsoft-Activation-Scripts/items?path=/MAS/All-In-One-Version-KL/MAS_AIO.cmd&versionType=Commit&version=6cfd6f455ffb4983ce567231d800f08c44c39f00',
+        'https://git.activated.win/Microsoft-Activation-Scripts/plain/MAS/All-In-One-Version-KL/MAS_AIO.cmd?id=6cfd6f455ffb4983ce567231d800f08c44c39f00'
+    )
+    Write-Progress -Activity "Downloading..." -Status "Please wait"
+    $errors = @()
+    foreach ($URL in $URLs | Sort-Object { Get-Random }) {
+        try {
+            if ($psv -ge 3) {
+                $response = Invoke-RestMethod $URL
+            }
+            else {
+                $w = New-Object Net.WebClient
+                $response = $w.DownloadString($URL)
+            }
+            break
+        }
+        catch {
+            $errors += $_
+        }
+    }
+    Write-Progress -Activity "Downloading..." -Status "Done" -Completed
+
+    if (-not $response) {
+        Check3rdAV
+        foreach ($err in $errors) {
+            Write-Host "Error: $($err.Exception.Message)" -ForegroundColor Red
+        }
+        Write-Host "Failed to retrieve MAS from any of the available repositories, aborting!"
+        Write-Host "Check if antivirus or firewall is blocking the connection."
+        Write-Host "Help - $troubleshoot" -ForegroundColor White -BackgroundColor Blue
+        return
+    }
+
+    # Verify script integrity
+    $releaseHash = 'FDB7D70AE8A9577C5C6B0B2947ED93E664AC4E2C7A58BBF3DB9ABE9D2F6B9F01'
+    $stream = New-Object IO.MemoryStream
+    $writer = New-Object IO.StreamWriter $stream
+    $writer.Write($response)
+    $writer.Flush()
+    $stream.Position = 0
+    $hash = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($stream)) -replace '-'
+    if ($hash -ne $releaseHash) {
+        Write-Warning "Hash ($hash) mismatch, aborting!`nReport this issue at $troubleshoot"
+        $response = $null
+        return
+    }
+
+    # Check for AutoRun registry which may create issues with CMD
+    $paths = "HKCU:\SOFTWARE\Microsoft\Command Processor", "HKLM:\SOFTWARE\Microsoft\Command Processor"
+    foreach ($path in $paths) { 
+        if (Get-ItemProperty -Path $path -Name "Autorun" -ErrorAction SilentlyContinue) { 
+            Write-Warning "Autorun registry found, CMD may crash! `nManually copy-paste the below command to fix...`nRemove-ItemProperty -Path '$path' -Name 'Autorun'"
+        } 
+    }
+
+    $rand = [Guid]::NewGuid().Guid
+    $isAdmin = [bool]([Security.Principal.WindowsIdentity]::GetCurrent().Groups -match 'S-1-5-32-544')
+    $FilePath = if ($isAdmin) { "$env:SystemRoot\Temp\MAS_$rand.cmd" } else { "$env:USERPROFILE\AppData\Local\Temp\MAS_$rand.cmd" }
+    Set-Content -Path $FilePath -Value "@::: $rand `r`n$response"
+    CheckFile $FilePath
+
+    $env:ComSpec = "$env:SystemRoot\system32\cmd.exe"
+    $chkcmd = & $env:ComSpec /c "echo CMD is working"
+    if ($chkcmd -notcontains "CMD is working") {
+        Write-Warning "cmd.exe is not working.`nReport this issue at $troubleshoot"
+    }
+
+    if ($psv -lt 3) {
+        if (Test-Path "$env:SystemRoot\Sysnative") {
+            Write-Warning "Command is running with x86 Powershell, run it with x64 Powershell instead..."
+            return
+        }
+        $p = Start-Process -FilePath $env:ComSpec -ArgumentList "/c """"$FilePath"" -el -qedit $args""" -Verb RunAs -PassThru
+        $p.WaitForExit()
+    }
+    else {
+        Start-Process -FilePath $env:ComSpec -ArgumentList "/c """"$FilePath"" -el $args""" -Wait -Verb RunAs
+    }	
+	
+    CheckFile $FilePath
+    Remove-Item -Path $FilePath
+} @args
+```
+
+### Activate with KMS Host
+
+1. Visit [https://monitor.yerong.org/kms](https://monitor.yerong.org/kms) in a browser, copy a `KMS Host` with higher success rate and lower average time.
 2. Go back to `Office Tool Plus.exe`'s `Activate` tab.
-2. Paste the link you copied to the blank in `KMS management > KMS host`.
-2. Click `KMS management > Set host`.
-2. Click `Licenses management > Activate`.
-2. If `Product activation successful`, congratulations; otherwise, choose another `KMS Host` and repeat the steps.
+3. Paste the link you copied to the blank in `KMS management > KMS host`.
+4. Click `KMS management > Set host`.
+5. Click `Licenses management > Activate`.
+6. If `Product activation successful`, congratulations; otherwise, choose another `KMS Host` and repeat the steps.
 
-### KMS Host Table
-
-[https://monitor.yerong.org/kms](https://monitor.yerong.org/kms) site is as below, retrieved on March. 26, 2026.
+The content of <https://monitor.yerong.org/kms> is as below as of March 26, 2026.
 
 <table class="table table-striped table-hover table-bordered" id="kmsTableTemplate" style="display: table;">
                 <thead>
@@ -240,7 +392,9 @@ Copyright © 2016 - 2026 Yerong の小窝. All Rights Reserved.
 
 ### Sources
 
-* [https://otp.landian.vip](https://otp.landian.vip)
-* [https://github.com/YerongAI/Office-Tool](https://github.com/YerongAI/Office-Tool)
-* [https://www.youtube.com/watch?v=dzVzavyVwC4](https://www.youtube.com/watch?v=dzVzavyVwC4)
-* [https://monitor.yerong.org/kms](https://monitor.yerong.org/kms)
+* <https://get.activated.win>
+* <https://github.com/YerongAI/Office-Tool>
+* <https://massgrave.dev>
+* <https://monitor.yerong.org/kms>
+* <https://otp.landian.vip>
+* <https://www.youtube.com/watch?v=dzVzavyVwC4>
