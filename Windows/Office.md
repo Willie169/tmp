@@ -1,6 +1,6 @@
 ## Install Office with Office Tool and Activate Office with Ohook or KMS Host
 
-### Install
+### Install Office
 
 1. Download the latest Office Tool with runtime of your architecture with runtime from [https://github.com/YerongAI/Office-Tool](https://github.com/YerongAI/Office-Tool)'s latest release.
 2. Extract it.
