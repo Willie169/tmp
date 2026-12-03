@@ -19,6 +19,7 @@ test -d combinedfox || gh repo clone combinedfox
 test -d combinedfox-all-in-one-filterlist || gh repo clone combinedfox-all-in-one-filterlist
 test -d combinedfox.wiki || gh repo clone combinedfox.wiki
 test -d dual-boot-windows-linux-and-recovery || gh repo clone dual-boot-windows-linux-and-recovery
+test -d feedback || gh repo clone feedback
 test -d format-converter || gh repo clone format-converter
 test -d invizible-pro-dnscrypt-blocklist-generator || gh repo clone invizible-pro-dnscrypt-blocklist-generator
 test -d local-ai-setup || gh repo clone local-ai-setup
