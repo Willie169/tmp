@@ -1,0 +1,33 @@
+* Common-source NMOS amplifier
+
+VDD vdd 0 DC 15
+RG1 vdd gate 1M
+RG2 0 gate 1M
+VIN in 0 AC 1 SIN(0 0.01 10k)
+RD vdd drain 10k
+RS source 0 10k
+CIN in gate 1u
+COUT drain out 1u
+CS source 0 1u
+RL out 0 10k
+M1 drain gate source source NMOS_MODEL L=1u W=10u
+.model NMOS_MODEL NMOS (LEVEL=1 VTO=1 KP=200u LAMBDA=0.02)
+
+.control
+op
+ac dec 100 1 100Meg
+tran 1u 10m
+
+setplot op1
+wrdata op_results.txt v(gate) v(drain) v(source) @m1[id] @m1[gm] @m1[vgs] @m1[vds]
+
+setplot ac1
+wrdata ac_results.txt v(in) v(out) v(out)/v(in) db(v(out)/v(in))
+hardcopy ac_plot.ps v(in) v(out) v(out)/v(in) db(v(out)/v(in))
+
+setplot tran1
+wrdata tran_results.txt v(in) v(out)
+hardcopy tran_plot.ps v(in) v(out)
+
+.endc
+.end
