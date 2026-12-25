@@ -4,6 +4,7 @@
 - 將來銀行：建議關閉USB偵錯，禁止截圖。
 
 不可用：
+- 行動自然人憑證：禁止偵錯，禁止截圖。另提供 Linux 可用之網頁元件讀取實體晶片卡。
 - 元大銀行：禁止root、偵錯，禁止截圖。
 - 新光銀行：禁止root、模擬器、安裝自非官方商店，截圖時提醒。
 - 中華郵政：要求安裝自Google Play。
@@ -17,5 +18,3 @@
 - 玉山銀行：禁止 apps from unofficial app store with accessibility service permission、偵錯，禁止截圖。
 - 台新銀行：禁止 apps from unofficial app store with accessibility service permission 並於確認後退出。
 
-其他：
-- 行動自然人憑證：禁止偵錯，禁止截圖。另有提供 Linux 可用之網頁元件供讀取實體自然人憑證。
