@@ -12,9 +12,9 @@
 - 中國信託：禁止偵錯，截圖預設禁止並提醒可於應用內設定允許。
 - 遠東商銀 2.0：禁止偵錯，截圖時提醒。
 - 遠東商銀：偵測到連線風險禁止使用，未說明原因。
+- 行動自然人憑證：禁止開發人員選項、偵錯，禁止截圖。另提供 Linux 可用之網頁元件讀取實體晶片卡。
 
 列入制裁名單：
-- 行動自然人憑證：禁止開發人員選項、偵錯，禁止截圖。另提供 Linux 可用之網頁元件讀取實體晶片卡。
 - 玉山銀行：禁止 apps from unofficial app store with accessibility service permission、偵錯，禁止截圖。
 - 台新銀行：禁止 apps from unofficial app store with accessibility service permission 並於確認後退出。
 
