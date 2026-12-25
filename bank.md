@@ -16,3 +16,6 @@
 列入制裁名單：
 - 玉山銀行：禁止 apps from unofficial app store with accessibility service permission、偵錯，禁止截圖。
 - 台新銀行：禁止 apps from unofficial app store with accessibility service permission 並於確認後退出。
+
+其他：
+- 行動自然人憑證：禁止偵錯，禁止截圖。另有提供 Linux 可用之網頁元件供讀取實體自然人憑證。
