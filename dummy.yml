@@ -1,0 +1,30 @@
+name: dummy
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  push:
+    paths:
+      - ".github/workflows/dummy.yml"
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Dummy commit on dummy branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan new-root
+          echo "$(date -u --iso-8601=seconds)" > dymmy-commit
+          git add -A
+          git commit -m "dummy-commit"
+          git branch -M dummy-branch
+          git push --force origin dummy-branch
