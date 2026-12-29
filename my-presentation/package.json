@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "vite --host 127.0.0.1"
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build"
   },
   "keywords": [],
   "type": "commonjs",
@@ -13,6 +14,7 @@
     "reveal.js": "^6.0.2"
   },
   "devDependencies": {
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
   }
 }
